@@ -1,0 +1,27 @@
+name: Keep Kumiqi awake
+on:
+  schedule:
+    - cron: '23 9 */3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          KEY=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+" config.js | head -1)
+          curl -fsS -o /dev/null -w "Supabase answered %{http_code}\n" \
+            "https://emxgbxpklwudbbogvouj.supabase.co/rest/v1/crews?select=id&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
+      - name: Monthly heartbeat
+        run: |
+          MONTH=$(date -u +%Y-%m)
+          if [ "$(cat heartbeat.txt 2>/dev/null)" != "$MONTH" ]; then
+            echo "$MONTH" > heartbeat.txt
+            git config user.name "kumiqi-keepalive"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add heartbeat.txt && git commit -m "Heartbeat $MONTH" && git push
+          fi
