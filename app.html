@@ -2057,6 +2057,7 @@ async function publish(row, to, answers){
   await q(sb.from('post_crews').insert(to.map(crew_id => ({post_id:p.id, crew_id}))));
   if(answers && answers.length){ try{ await q(sb.from('letters').update({answered_by:p.id, read_at:new Date().toISOString()}).in('id', answers)); letters.forEach(l => { if(answers.includes(l.id)) l.answered_by = p.id; }); }catch(e){} }
   closeSheet(); if(!to.includes(cur)) cur = to[0];
+  albumPosts = null;
   await loadCrew(); render(); scrollTo({top:0, behavior:'smooth'});
   toast(answers && answers.length ? 'Printed. They\'ll see you shipped what they asked for.' : row.kind === 'ship' ? 'Printed. Your crew can see it.' : 'Sent to your crew.');
 }
@@ -2337,9 +2338,10 @@ async function deletePost(id, btn){
   if(!confirmDel){ confirmDel = true; btn.textContent = 'Tap again to delete'; return; }
   btn.disabled = true;
   try{
-    const p = posts.find(x => x.id === id);
+    const p = postById(id);
     await q(sb.from('posts').delete().eq('id', id));
     if(p && p.image_path) await sb.storage.from('snaps').remove([p.image_path]);
+    delete letterPosts[id]; albumPosts = null;
     closeSheet(); await loadCrew(); render(); toast('Deleted.');
   }catch(e){ toast(errMsg(e)); btn.disabled = false; }
 }
