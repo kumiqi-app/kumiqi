@@ -4611,7 +4611,7 @@ window.addEventListener('hashchange', () => { const v = location.hash.slice(1); 
 Object.assign(PEOPLE, S.people || {});
 /* Laptop view for the public website: the app runs inside a phone, with a short guide beside it.
    Phones and the Claude preview get the app directly. Add ?frame to any address to preview it. */
-const SHELL = window.top === window && !/[?&]embed\b/.test(location.search)
+const SHELL = false && window.top === window && !/[?&]embed\b/.test(location.search)
   && ((location.hostname.endsWith('github.io')||location.hostname.endsWith('kumiqi.app')) || /[?&]frame\b/.test(location.search)) && matchMedia('(min-width: 900px)').matches;
 function buildShell(){
   document.documentElement.classList.add('shell');
