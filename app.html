@@ -1105,6 +1105,22 @@ body.onb-open{overflow:hidden}
 .ev-people{list-style:none;margin:0;padding:0;display:grid;gap:4px}.ev-people li{display:flex;align-items:center;gap:10px;min-height:44px}.ev-people li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ev-people .av{flex:none}
 
+/* Laptop: the bar moves into the header (brand left, menu middle, mail and you right), and the wall gets wider. */
+.wall-slot{border:0;background:var(--raised);box-shadow:var(--shadow)}
+@media (min-width:1000px){
+  :root{--col:1040px}
+  .app{padding-bottom:56px}
+  .top{min-height:64px;padding-block:8px}
+  .actbar{top:0;bottom:auto;left:50%;right:auto;transform:translateX(-50%);height:64px;padding:0;background:transparent;gap:6px;z-index:30}
+  .tabbtn{display:flex;align-items:center;gap:8px;width:auto;min-height:40px;padding:0 14px;border-radius:6px;font-size:15px}
+  .tabbtn svg{width:18px;height:18px}
+  .tabbtn:hover{background:var(--raised)}
+  .tabbtn[aria-pressed="true"]{background:var(--raised)}
+  .actbar .btn{flex:none;min-width:0;padding:10px 16px;font-size:15px;box-shadow:none}
+  .actbar .btn svg{width:17px;height:17px}
+  .wall{columns:3;column-gap:20px}
+  .wall-slot{max-width:640px}
+}
 </style>
 </head>
 <body>
