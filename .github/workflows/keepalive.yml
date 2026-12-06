@@ -13,9 +13,9 @@ jobs:
       - name: Ping Supabase
         run: |
           KEY=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+" config.js | head -1)
-          curl -fsS -o /dev/null -w "Supabase answered %{http_code}\n" \
-            "https://emxgbxpklwudbbogvouj.supabase.co/rest/v1/crews?select=id&limit=1" \
-            -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
+          curl -fsS -o /dev/null -w "Supabase answered %{http_code}\n" -X POST \
+            "https://emxgbxpklwudbbogvouj.supabase.co/rest/v1/rpc/crew_preview" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{"invite":"keepalive"}'
       - name: Monthly heartbeat
         run: |
           MONTH=$(date -u +%Y-%m)
