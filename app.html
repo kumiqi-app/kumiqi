@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EBEBE8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kumiqi">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Small crews see what each other made this week, as stamps.">
 <title>Kumiqi</title>
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Kumiqi">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -20,11 +23,11 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
 /* Layout: one phone-width column of paper objects (stamps, postcards, folders, a stamp sheet) on a desk, tabs pinned to the bottom. */
 :root{
   --desk:#EBEBE8; --desk-2:#E0E0DB; --surface:#F6F6F3; --raised:#FFFFFF;
-  --ink:#17171A; --ink-2:#4E4E55; --ink-3:#85858B; --line:#D3D3CE;
+  --ink:#17171A; --ink-2:#4E4E55; --ink-3:#66666C; --line:#D3D3CE;
   --paper:#FBFAF6; --paper-ink:#1B1B20; --paper-ink-2:#5B5A60; --sheet-line:#CFCCC2;
   --mustard:#E2B13C; --magenta:#D4378A; --sea:#2A7AA6; --vermilion:#E2513A; --moss:#4F8A57; --night:#2B2D42;
   --on-mustard:#2A1F06; --on-magenta:#FFFFFF; --on-sea:#FFFFFF; --on-vermilion:#FFFFFF; --on-moss:#FFFFFF; --on-night:#FFFFFF;
-  --accent:#C62F7F; --on-accent:#FFFFFF;
+  --accent:#B52872; --on-accent:#FFFFFF;
   --drop:rgba(20,20,30,.13); --scrim:rgba(18,18,24,.42);
   --shadow:0 1px 1px rgba(20,20,30,.08), 0 10px 22px rgba(20,20,30,.09);
   /* Wix Madefor Display for names and titles, mincho on the stamps, a quiet gothic sans for everything else. */
@@ -1068,6 +1071,39 @@ body.onb-open{overflow:hidden}
 .check input[type=checkbox]:checked{background:var(--accent)}
 .check input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .check{display:inline-flex!important;align-items:center;gap:10px;font-weight:600}
+/* account: legal links, delete */
+.row-links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--ink-3)}
+.row-links a{color:var(--ink-2);text-decoration:none}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.danger-fill{background:#C2412B!important;color:#fff!important}
+/* report and block */
+.rp-list{border:0;padding:0;margin:0;display:grid;gap:6px}
+.rp-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--desk-2,var(--line));cursor:pointer;min-height:48px}
+.rp-opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.rp-opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--accent)}
+.bl-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.bl-list li{display:flex;align-items:center;gap:12px}
+.bl-list li span{flex:1}
+.safety-row{margin-top:6px}
+.safety-row .btn{color:var(--ink-3)}
+/* channels you follow */
+.feeds-me{display:grid;gap:8px}
+.feed-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.feed-list li{display:flex;align-items:center;gap:10px}
+.feed-k{font-size:12.5px;font-weight:700;color:var(--ink-3);min-width:64px}
+.feed-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gate-legal{font-size:13px;color:var(--ink-3);max-width:34ch;margin:10px auto 0;text-align:center}
+.gate-legal a{color:var(--ink-2)}
+
+/* Events */
+.ev-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ev-dates[hidden]{display:none}
+.ev-dates input{width:100%;box-sizing:border-box}
+.ev-ended{margin:14px 0 0;padding:12px 14px;border-radius:0;background:var(--desk-2,rgba(127,127,135,.12));font-size:14.5px}
+.ev-qr{max-width:260px}
+.ev-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ev-nums div{background:var(--desk-2,rgba(127,127,135,.12));border-radius:0;padding:10px}
+.ev-nums b{display:block;font:600 22px/1.1 var(--font-display,inherit)}.ev-nums span{font-size:12.5px;color:var(--ink-3)}
+.ev-people{list-style:none;margin:0;padding:0;display:grid;gap:4px}.ev-people li{display:flex;align-items:center;gap:10px;min-height:44px}.ev-people li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ev-people .av{flex:none}
 
 </style>
 </head>
@@ -1151,7 +1187,20 @@ function weekStart(){
 }
 const isThisWeek = t => new Date(t).getTime() >= weekStart();
 const curCrew = () => crews.find(c => c.id === cur) || null;
-const KINDS = [['friends', 'Friends', 'Friend crew'], ['project', 'Project', 'Project crew'], ['club', 'Club', 'Club'], ['program', 'Program', 'Program']];
+const KINDS = [['friends', 'Friends', 'Friend crew'], ['project', 'Project', 'Project crew'], ['club', 'Club', 'Club'], ['program', 'Program', 'Program'], ['event', 'Event', 'Event']];
+/* ---- Events: a crew with dates. The host runs it from their own account. ---- */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const isEvent = c => !!(c && c.kind === 'event' && c.starts_on && c.ends_on);
+const dayOf = d => { const [y, m, x] = String(d).split('-').map(Number); return new Date(y, m - 1, x); };
+function evRange(c){ const a = dayOf(c.starts_on), b = dayOf(c.ends_on);
+  return +a === +b ? `${MONTHS[a.getMonth()]} ${a.getDate()}` : a.getMonth() === b.getMonth() ? `${MONTHS[a.getMonth()]} ${a.getDate()}–${b.getDate()}` : `${MONTHS[a.getMonth()]} ${a.getDate()}–${MONTHS[b.getMonth()]} ${b.getDate()}`; }
+function evState(c){ if(!isEvent(c)) return null; const t = new Date(); t.setHours(0, 0, 0, 0);
+  return t < dayOf(c.starts_on) ? 'soon' : t > dayOf(c.ends_on) ? 'ended' : 'live'; }
+function evStateText(c){ const st = evState(c); if(st === 'live') return 'On now';
+  if(st === 'ended') return 'Ended'; const d = Math.round((dayOf(c.starts_on) - new Date().setHours(0, 0, 0, 0)) / DAY); return d === 1 ? 'Starts tomorrow' : `Starts in ${d} days`; }
+const isHost = c => isEvent(c) && me && c.created_by === me.id;
+const canPostTo = c => evState(c) !== 'ended';
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const kindLabel = k => (KINDS.find(x => x[0] === k) || KINDS[0])[2];
 /* Crew names can be anything, so show them as a colored tag instead of dropping them into a sentence. */
 const crewChip = c => `<span class="crew-chip" style="${crewVars(c)}">${esc(c.name)}</span>`;
@@ -1210,7 +1259,7 @@ const ICON = {
   stamp:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18H6z" stroke-dasharray="2 2"/><path d="M9 7h6v6H9z"/></svg>',
   github:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
 };
-const srcShort = p => ({github:'GitHub', screenshot:'Screenshot', photo:'Photo', link:'Link'})[p.source] || 'Made';
+const srcShort = p => ({github:'GitHub', screenshot:'Screenshot', photo:'Photo', link:'Link', devpost:'Devpost', lovable:'Lovable', vercel:'Vercel', youtube:'YouTube', medium:'Medium', notion:'Notion', figma:'Figma'})[p.source] || 'Made';
 function inkFor(p){ const c = crews.find(x => x.id === p._crew) || curCrew(); const h = c ? baseHex(c) : INKS.sea; return inkText(h) === '#1B1B20' ? darken(h, .35) : h; }
 function inkText(hex){ const n = parseInt(String(hex).slice(1), 16); if(isNaN(n)) return '#FBFAF6'; const l = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; return l > .62 ? '#1B1B20' : '#FBFAF6'; }
 function imgUrl(path){ const u = path && urls[path]; return u ? u.url : ''; }
@@ -1231,7 +1280,7 @@ function stampHTML(p, size = 'md'){
     + (typ || !p.stat ? '' : `<div class="stamp-denom"><b>${esc(p.stat)}</b><span>${esc(p.unit || '')}</span></div>`) + `</div></div>`;
 }
 function crewTag(p){ const c = crews.find(x => x.id === p._crew) || curCrew(); return (c ? c.name : 'Kumiqi').toUpperCase().slice(0, 14); }
-function timeTag(t){ return new Date(t || Date.now()).toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}).replace(/\s/g, '').toUpperCase(); }
+function timeTag(t){ const d = new Date(t || Date.now()); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function ringSVG(p){ const id = 'rg' + (++uid); return `<svg class="pc-ring" viewBox="0 0 64 64" aria-hidden="true"><defs><path id="${id}" d="M10 32a22 22 0 1 1 44 0"/></defs><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="18"/></g><g fill="currentColor" font-family="Zen Kaku Gothic New, Helvetica, Arial, sans-serif" font-weight="700"><text font-size="7" letter-spacing="1.1"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${esc(crewTag(p))}</textPath></text><text x="32" y="35" font-size="8.5" text-anchor="middle">${timeTag(p.created_at)}</text></g></svg>`; }
 function miniStampHTML(p){ const pp = people[p.author] || {}, hue = pp.hue || HUES[hash(p.author) % HUES.length]; return `<span class="pc-mini" aria-hidden="true"><i style="--h:var(--${hue});--hi:var(--on-${hue})">${esc((pp.name || pp.handle || '?').charAt(0).toUpperCase())}</i></span>`; }
 const slen = t => String(t || '').length;
@@ -1337,7 +1386,7 @@ async function renderSignedOut(){
     try{
       const rows = await q(sb.rpc('crew_preview', {invite:code}));
       const c = rows && rows[0];
-      if(c) invite = `<div class="invite-card" style="${crewVars(c)}"><span class="ic-k">@${esc(c.invited_by)} invited you to</span><span class="ic-n">${esc(c.name)}</span><span class="ic-m">${c.members} ${c.members === 1 ? 'member' : 'members'} · sign in to join</span></div>`;
+      if(c) invite = `<div class="invite-card" style="${crewVars(c)}"><span class="ic-k">@${esc(c.invited_by)} invited you to</span><span class="ic-n">${esc(c.name)}</span><span class="ic-m">${c.kind === 'event' && c.starts_on ? esc(evRange(c)) + ' · ' : ''}${c.members} ${c.members === 1 ? (c.kind === 'event' ? 'person' : 'member') : (c.kind === 'event' ? 'people' : 'members')} · sign in to join</span></div>`;
       else { store.del('kq-invite'); invite = `<p class="form-err">That invite link doesn't work anymore. Ask for a new one.</p>`; }
     }catch(e){ invite = ''; }
   }
@@ -1345,7 +1394,8 @@ async function renderSignedOut(){
     <h1>Every ship gets a stamp.</h1>
     <p>Small crews see what each other made this week, without writing updates.</p>
     <button class="btn btn-wide gh-btn" data-act="signin">${ICON.github}Sign in with GitHub</button>
-    <p class="gate-foot">Free for builders. Only your crews see what you post.</p></section>`;
+    <p class="gate-foot">Free for builders. Only your crews see what you post.</p>
+    <p class="gate-legal">By signing in, you confirm you're 13 or older and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p></section>`;
 }
 async function start(session){
   me = session.user;
@@ -1363,10 +1413,10 @@ async function start(session){
       catch(e){ toast(errMsg(e)); }
     }
     if(!cur) cur = store.get('kq-crew');
-    await loadCrews(); await loadCrew();
+    await loadSafety(); await loadCrews(); await loadCrew();
     render(); goLive();
     if(linkingFigma){ store.del('kq-figma-link'); finishFigma(session); }
-    Promise.all([loadTray(), loadMyShas(), loadLetters(), loadFigma()]).then(() => { if($('#scrim').hidden) renderQuiet(); });
+    Promise.all([loadTray(), loadMyShas(), loadLetters(), loadFigma(), loadFeeds()]).then(() => { if($('#scrim').hidden) renderQuiet(); });
   }catch(e){ $('#view').innerHTML = `<div class="setup"><p>${esc(errMsg(e))}</p><button class="btn" data-act="retry">Try again</button></div>`; }
 }
 
@@ -1379,6 +1429,101 @@ async function loadCrews(){
   if(cur) store.set('kq-crew', cur);
   await signUrls(crews.map(c => c.cover_path).filter(Boolean));
 }
+/* ====== Safety: what you reported and who you blocked ====== */
+async function loadSafety(){
+  try{
+    const [r, b] = await Promise.all([q(sb.from('reports').select('post_id').eq('reporter', me.id)), q(sb.from('blocks').select('blocked').eq('blocker', me.id))]);
+    myReported = new Set(r.map(x => x.post_id)); myBlocked = b.map(x => x.blocked);
+    const need = myBlocked.filter(id => !people[id]);
+    if(need.length) (await q(sb.from('profiles').select('*').in('id', need))).forEach(p => { people[p.id] = p; });
+  }catch(e){ /* the database rules still hide blocked people even if this fails */ }
+}
+const REPORT_REASONS = [['spam', 'Spam or a scam'], ['mean', 'Mean or hateful'], ['sexual', 'Sexual content'], ['violence', 'Violence or self-harm'], ['other', 'Something else']];
+function openReport(id){
+  const p = postById(id); if(!p) return;
+  openSheet(`<h2 id="sheet-title">Report this ${p.kind === 'ship' ? 'stamp' : 'snap'}</h2><form class="sheet-body-grid" data-form="report" data-post="${p.id}">
+    <p class="muted" style="margin:0">${esc(handleOf(p.author))} won't know it was you.</p>
+    <fieldset class="rp-list"><legend class="sr-only">What's wrong with it</legend>${REPORT_REASONS.map(([k, n]) => `<label class="rp-opt"><input type="radio" name="reason" value="${k}" required><span>${n}</span></label>`).join('')}</fieldset>
+    <div class="field"><label for="rp-note">Anything else <span class="muted">(optional)</span></label><textarea id="rp-note" rows="2" maxlength="280"></textarea></div>
+    <p class="muted small" style="margin:0">It disappears for you right away.</p>
+    <button class="btn btn-wide" type="submit">Report</button></form>`);
+}
+async function sendReport(form){
+  const id = form.dataset.post, p = postById(id), pick = form.querySelector('input[name=reason]:checked');
+  if(!p || !pick){ toast('Pick what\'s wrong with it.'); return; }
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Reporting…';
+  try{
+    await q(sb.from('reports').insert({post_id:id, reason:pick.value, note:($('#rp-note').value || '').trim().slice(0, 280) || null}));
+  }catch(e){ if(!/duplicate|unique/i.test(errMsg(e))){ toast(errMsg(e)); btn.disabled = false; btn.textContent = 'Report'; return; } }
+  myReported.add(id); posts = posts.filter(x => x.id !== id); render();
+  openSheet(`<h2 id="sheet-title">Reported</h2><div class="sheet-body-grid"><p style="margin:0">Thanks. It's gone from your crew.</p>
+    <div class="row-btns"><button class="btn" data-act="block" data-id="${p.author}">Also block ${esc(handleOf(p.author))}</button><button class="btn ghost" data-act="close">Done</button></div></div>`);
+}
+function openBlock(uid){
+  openSheet(`<h2 id="sheet-title">Block ${esc(handleOf(uid))}?</h2><div class="sheet-body-grid"><p style="margin:0">You won't see each other's posts or letters. They aren't told.</p>
+    <div class="row-btns"><button class="btn danger-fill" data-act="block-go" data-id="${uid}">Block</button><button class="btn ghost" data-act="close">Cancel</button></div></div>`);
+}
+async function doBlock(uid, btn){
+  btn.disabled = true;
+  try{ await q(sb.from('blocks').insert({blocked:uid})); }
+  catch(e){ if(!/duplicate|unique/i.test(errMsg(e))){ toast(errMsg(e)); btn.disabled = false; return; } }
+  if(!myBlocked.includes(uid)) myBlocked.push(uid);
+  closeSheet(); await loadCrew(); await loadLetters().catch(() => {}); render(); toast(`Blocked ${handleOf(uid)}.`);
+}
+function openBlocked(){
+  openSheet(`<h2 id="sheet-title">Blocked</h2><div class="sheet-body-grid">${myBlocked.length ? `<ul class="bl-list">${myBlocked.map(id => `<li>${avatar(id)}<span>${esc(handleOf(id))}</span><button class="btn ghost small" data-act="unblock" data-id="${id}">Unblock</button></li>`).join('')}</ul>` : '<p class="muted" style="margin:0">No one.</p>'}</div>`);
+}
+async function doUnblock(uid){
+  try{ await q(sb.from('blocks').delete().eq('blocker', me.id).eq('blocked', uid)); myBlocked = myBlocked.filter(x => x !== uid); await loadCrew(); render(); openBlocked(); toast(`Unblocked ${handleOf(uid)}.`); }
+  catch(e){ toast(errMsg(e)); }
+}
+
+/* ====== Channels you follow: paste once, new videos and stories land in your Tray ====== */
+async function loadFeeds(){
+  try{
+    feeds = await q(sb.from('feeds').select('id, kind, name, page_url').order('created_at', {ascending:true}));
+    feedItems = await q(sb.from('feed_items').select('*').order('published_at', {ascending:false}).limit(20));
+    await signUrls(feedItems.map(x => x.image_path).filter(Boolean));
+  }catch(e){ feeds = []; feedItems = []; }
+}
+async function feedsFn(route, body){
+  const {data} = await sb.auth.getSession(); const token = data && data.session && data.session.access_token;
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/feeds/${route}`, {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + token, apikey:SUPABASE_KEY}, body:JSON.stringify(body || {})});
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(j.error || 'That didn\'t work. Try again.');
+  return j;
+}
+function feedsMeHTML(){
+  return `<div class="feeds-me"><b>Your channels</b><span class="muted small">Paste your YouTube channel or Medium profile once. New videos and stories show up for you to stamp.</span>
+    ${feeds.length ? `<ul class="feed-list">${feeds.map(f => `<li><span class="feed-k">${f.kind === 'youtube' ? 'YouTube' : 'Medium'}</span><span class="feed-n">${esc(f.name || f.page_url)}</span><button type="button" class="btn ghost small" data-act="feed-remove" data-id="${f.id}">Remove</button></li>`).join('')}</ul>` : ''}
+    <div class="repo-row"><input id="feed-url" type="text" inputmode="url" placeholder="youtube.com/@you or medium.com/@you" autocapitalize="off" autocomplete="off" spellcheck="false"><button type="button" class="btn small" data-act="feed-add">Follow</button></div>
+    <p class="muted small" id="feed-note" style="margin:0"></p></div>`;
+}
+async function addFeed(btn){
+  const v = ($('#feed-url').value || '').trim(), note = $('#feed-note');
+  if(!v){ $('#feed-url').focus(); return; }
+  btn.disabled = true; btn.textContent = 'Following…'; note.textContent = '';
+  try{
+    const j = await feedsFn('add', {url:v});
+    await loadFeeds(); openMe();
+    toast(j.added ? `Following. Brought in your latest ${j.added === 1 ? 'one' : j.added}.` : 'Following. New ones will show up here.');
+  }catch(e){ note.textContent = errMsg(e); btn.disabled = false; btn.textContent = 'Follow'; }
+}
+async function removeFeed(id){
+  try{ await feedsFn('remove', {id}); await loadFeeds(); openMe(); toast('Stopped following.'); }catch(e){ toast(errMsg(e)); }
+}
+async function useFeedItem(id){
+  const x = feedItems.find(i => i.id === id); if(!x) return;
+  openStamp(); const b = $('[data-act=stamp-mode][data-v=link]'); if(b) b.click();
+  stampDraft.link = {url:x.url, title:x.title, description:x.description, site:x.kind === 'youtube' ? 'YouTube' : 'Medium', kind:x.kind, image_path:x.image_path};
+  $('#st-url').value = x.url;
+  $('#st-title').value = (x.title || '').slice(0, 80);
+  if(x.description) $('#st-cap').value = shortCap(x.description);
+  if(!$('#st-stat').value){ $('#st-stat').value = x.kind === 'youtube' ? 'Video' : 'Story'; }
+  $('#st-link-note').textContent = `From ${x.kind === 'youtube' ? 'YouTube' : 'Medium'}. Change anything below.`;
+  stampPreview();
+}
+
 async function loadCrew(){
   members = []; posts = []; reacts = [];
   if(!cur) return;
@@ -1389,6 +1534,7 @@ async function loadCrew(){
   const pc = await q(sb.from('post_crews').select('post_id').eq('crew_id', cur));
   const ids = pc.map(x => x.post_id);
   posts = ids.length ? await q(sb.from('posts').select('*').in('id', ids).order('created_at', {ascending:false}).limit(200)) : [];
+  posts = posts.filter(p => !myReported.has(p.id) && !myBlocked.includes(p.author));
   posts.forEach(p => { p._crew = cur; });
   const authors = [...new Set(posts.map(p => p.author))].filter(id => !people[id]);
   if(authors.length) (await q(sb.from('profiles').select('*').in('id', authors))).forEach(p => { people[p.id] = p; });
@@ -1517,6 +1663,8 @@ function weekViewHTML(){
 /* ====== Letters: private notes on a stamp, and requests ("ask for a change") ======
    Only the sender and the stamp's author ever see a letter. */
 let letters = [], letterPosts = {};
+let myReported = new Set(), myBlocked = [];
+let feeds = [], feedItems = [], myLinks = new Set();
 async function loadLetters(){
   try{
     letters = await q(sb.from('letters').select('*').order('created_at', {ascending:false}).limit(200));
@@ -1582,21 +1730,26 @@ function render(){
   const tabs = crews.map(c => `<button class="crew-tab" role="tab" aria-selected="${c.id === crew.id}" style="${crewVars(c)}" data-act="crew" data-id="${c.id}">${esc(c.name)}</button>`).join('')
     + `<button class="crew-tab is-new" data-act="new-crew" aria-label="Make a new crew">+ New</button>`;
   const shown = new Set(posts.filter(p => isThisWeek(p.created_at)).map(p => p.author).concat(reacts.filter(r => isThisWeek(r.created_at)).map(r => r.user_id)).filter(id => members.includes(id)));
-  const status = members.length < 2 ? 'Just you so far. Invite your crew.' : `${shown.size} of ${members.length} showed up this week`;
+  const ev = isEvent(crew), st = evState(crew);
+  const nS = posts.filter(p => p.kind === 'ship').length, nN = posts.length - nS, pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const status = ev ? `${members.length} ${members.length === 1 ? 'person' : 'people'} · ${pl(nS, 'stamp')} · ${pl(nN, 'snap')}`
+    : members.length < 2 ? 'Just you so far. Invite your crew.' : `${shown.size} of ${members.length} showed up this week`;
   $('#view').innerHTML = `<section aria-label="Crew">
     <div class="crew-tabs" role="tablist" aria-label="Your crews">${tabs}</div>
     <div class="crew-folder" style="${esc(folderStyle(crew))}">
-      <div class="crew-top"><div><h1 class="crew-name">${esc(crew.name)}</h1><p class="crew-kind">${esc(kindLabel(crew.kind))}</p></div>${members.length >= 2 && crewStreak() > 0 ? (n => `<button class="streak" data-act="view" data-v="week" aria-label="${n} week crew streak"><span><b>${n}</b>${n === 1 ? 'week' : 'weeks'}</span></button>`)(crewStreak()) : ''}</div>
+      <div class="crew-top"><div><h1 class="crew-name">${esc(crew.name)}</h1><p class="crew-kind">${ev ? `Event · ${esc(evRange(crew))} · ${evStateText(crew)}` : esc(kindLabel(crew.kind))}</p></div>${!ev && members.length >= 2 && crewStreak() > 0 ? (n => `<button class="streak" data-act="view" data-v="week" aria-label="${n} week crew streak"><span><b>${n}</b>${n === 1 ? 'week' : 'weeks'}</span></button>`)(crewStreak()) : ''}</div>
       <div class="crew-mid"><div class="avs">${members.slice(0, 8).map(id => avatar(id)).join('')}</div><p class="crew-status">${status}</p></div>
-      <div class="crew-actions"><button class="btn on-folder small" data-act="invite">Invite someone</button>${crew.created_by === me.id ? '<button class="btn on-folder ghost small" data-act="edit-crew">Edit crew</button>' : ''}</div>
+      <div class="crew-actions">${st === 'ended' ? '' : `<button class="btn on-folder small" data-act="invite">${ev ? 'Event QR' : 'Invite someone'}</button>`}${isHost(crew) ? '<button class="btn on-folder ghost small" data-act="host-tools">Host tools</button>' : ''}${crew.created_by === me.id ? `<button class="btn on-folder ghost small" data-act="edit-crew">Edit ${ev ? 'event' : 'crew'}</button>` : ''}</div>
     </div>
     ${new Date(crew.created_at) < lastClose() && lastWeekPosts().length && !store.get(mailKey(crew)) ? mailCardHTML(crew) : ''}
-    <h2 class="sec wall-head">This week</h2>
+    ${st === 'ended' ? `<p class="ev-ended">This event has ended. Everything here stays.</p>` : ''}
+    <h2 class="sec wall-head">${ev ? 'The wall' : 'This week'}</h2>
     <div class="wall2">${wallHTML()}</div></section>`;
 }
 function firstCrewHTML(){
   return `<section class="first-crew"><h1>Make your first crew</h1><p>A crew is a few friends you build with. You'll each see what the others made this week.</p>
     <button class="btn btn-wide" data-act="new-crew">Make a crew</button>
+    <button class="btn btn-wide ghost" data-act="new-event">Host an event</button>
     <p class="muted small">Got an invite link from a friend? Open it on this phone and you'll join their crew.</p></section>`;
 }
 function itemHTML(p, flag){
@@ -1605,14 +1758,17 @@ function itemHTML(p, flag){
   return `<article class="item"><div class="hit" role="button" tabindex="0" data-act="open" data-id="${p.id}" aria-label="${esc(label)}">${pieceHTML(p)}</div>`
     + `<div class="by">${avatar(p.author, 'xs')}<span>${esc(handleOf(p.author))}</span>${flag ? `<span class="by-flag">${flag}</span>` : ''}<span class="by-when">${rel(p.created_at)}</span>${letters.some(l => l.answered_by === p.id && l.from_user === me.id) ? '<span class="by-ans">answers you</span>' : ''}${n ? `<span class="by-r" aria-label="${n} reactions">${n}</span>` : ''}</div></article>`;
 }
+const usedFeed = x => posts.some(p => p.author === me.id && p.link === x.url) || myLinks.has(x.url);
 function wallHTML(){
-  const cur = posts.filter(p => isThisWeek(p.created_at)), old = posts.filter(p => !isThisWeek(p.created_at));
+  const ev = isEvent(curCrew()), ended = evState(curCrew()) === 'ended';
+  const cur = ev ? posts : posts.filter(p => isThisWeek(p.created_at)), old = ev ? [] : posts.filter(p => !isThisWeek(p.created_at));
   const ships = cur.filter(p => p.kind === 'ship'), snaps = cur.filter(p => p.kind !== 'ship');
   const hero = ships.find(p => p.author === me.id && Date.now() - new Date(p.created_at) < 30 * 60000) || ships.find(p => p.image_path && p.mark !== 'scrap') || ships[0];
   const rest = ships.filter(p => p !== hero);
   let h = '';
-  if(!cur.some(p => p.author === me.id)){
+  if(!ended && !cur.some(p => p.author === me.id)){
     const fresh = freshTray().map(c => ({at:c.at, html:`<li><button type="button" data-act="tray-pick" data-v="${esc(c.sha)}"><span class="cm-t">${esc(sessionTitle(c))}</span><span class="cm-m">${esc(sessionMeta(c))}</span></button></li>`}))
+      .concat(feedItems.filter(x => !usedFeed(x)).map(x => ({at:x.published_at || x.created_at, html:`<li><button type="button" data-act="tray-feed" data-v="${esc(x.id)}"><span class="cm-t">${esc(x.title)}</span><span class="cm-m">${x.kind === 'youtube' ? 'YouTube' : 'Medium'} · ${rel(x.published_at || x.created_at)}</span></button></li>`})))
       .concat(figTray.map(x => ({at:x.at, html:`<li><button type="button" data-act="tray-fig" data-v="${esc(x.id)}"><span class="cm-t">${esc(figTitle(x))}</span><span class="cm-m">Figma · ${esc(x.file_name || '')} · ${rel(x.at)}</span></button></li>`})))
       .sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 3);
     h += fresh.length
@@ -1630,8 +1786,9 @@ function wallHTML(){
 let crewDraft = null;
 function crewFields(c){
   const col = safeColor(c.color), hex = HEX.test(col) ? col : '#3A7BD5';
-  return `<div class="field"><label for="cr-name">Crew name</label><input id="cr-name" name="name" maxlength="40" required value="${esc(c.name || '')}" autocomplete="off"></div>
+  return `<div class="field"><label for="cr-name">${c.kind === 'event' ? 'Event name' : 'Crew name'}</label><input id="cr-name" name="name" maxlength="40" required value="${esc(c.name || '')}" autocomplete="off"></div>
     <fieldset class="field"><legend>Kind</legend><div class="seg">${KINDS.map(([v, label]) => `<button type="button" data-act="pick-kind" data-v="${v}" aria-pressed="${v === (c.kind || 'friends')}">${label}</button>`).join('')}</div><input type="hidden" name="kind" value="${esc(c.kind || 'friends')}"></fieldset>
+    <div class="ev-dates" id="cr-dates"${(c.kind || 'friends') === 'event' ? '' : ' hidden'}><div class="field"><label for="cr-start">First day</label><input type="date" id="cr-start" name="starts_on" value="${esc(c.starts_on || isoDay(new Date()))}"></div><div class="field"><label for="cr-end">Last day</label><input type="date" id="cr-end" name="ends_on" value="${esc(c.ends_on || isoDay(new Date()))}"></div></div>
     <fieldset class="field"><legend>Color</legend><div class="swatches">${COLORS.map(x => `<button type="button" class="sw" style="--sw:var(--${x})" data-act="pick-color" data-v="${x}" aria-pressed="${x === col}" aria-label="${x}"></button>`).join('')}<label class="sw sw-pick" aria-label="Any color" aria-pressed="${HEX.test(col)}" title="Any color"><input type="color" id="cr-hex" value="${hex}"></label></div><input type="hidden" name="color" value="${esc(col)}"></fieldset>
     <fieldset class="field"><legend>Pattern</legend><div class="seg">${PATTERNS.map(([v, label]) => `<button type="button" data-act="pick-pattern" data-v="${v}" aria-pressed="${v === (c.pattern || '')}">${label}</button>`).join('')}</div><input type="hidden" name="pattern" value="${esc(c.pattern || '')}"></fieldset>
     <div class="field"><span class="lbl">Cover photo <span class="muted">(optional)</span></span><div class="cover-row"><label class="btn ghost small photo-pick"><span id="cr-cover-l">${c.cover_path ? 'Change photo' : 'Add a photo'}</span><input type="file" accept="image/*" id="cr-cover"></label><button type="button" class="btn ghost small" data-act="remove-cover"${c.cover_path ? '' : ' hidden'}>Remove photo</button></div><span class="muted small">The crew takes its color from the photo.</span></div>
@@ -1643,10 +1800,13 @@ function crewFormSheet(c, title, cta){
   openSheet(`<h2 id="sheet-title">${title}</h2><form class="sheet-body-grid" data-form="crew">${crewFields(c)}<button class="btn btn-wide" type="submit">${cta}</button></form>`, crewPreview);
 }
 function openNewCrew(){ crewFormSheet({color:COLORS[crews.length % COLORS.length]}, 'New crew', 'Make the crew'); }
+function openNewEvent(){ crewFormSheet({kind:'event', color:'night'}, 'Host an event', 'Make the event'); }
 function openEditCrew(){ const c = curCrew(); if(c) crewFormSheet(c, 'Edit crew', 'Save'); }
 function crewFormValues(form){
   const f = new FormData(form);
-  return {name:String(f.get('name') || '').trim(), kind:String(f.get('kind') || 'friends'), color:safeColor(String(f.get('color'))), pattern:String(f.get('pattern') || '') || null};
+  const kind = String(f.get('kind') || 'friends'), ev = kind === 'event';
+  return {name:String(f.get('name') || '').trim(), kind, color:safeColor(String(f.get('color'))), pattern:String(f.get('pattern') || '') || null,
+    starts_on:ev ? String(f.get('starts_on') || '') || null : null, ends_on:ev ? String(f.get('ends_on') || '') || null : null};
 }
 function crewPreview(){
   const form = $('form[data-form=crew]'), el = $('#cr-prev'); if(!form || !el) return;
@@ -1657,6 +1817,11 @@ function crewPreview(){
 async function makeCrew(form){
   const v = crewFormValues(form);
   if(!v.name){ toast('Give your crew a name.'); return; }
+  if(v.kind === 'event'){
+    if(!v.starts_on || !v.ends_on){ toast('Pick the first and last day.'); return; }
+    if(v.ends_on < v.starts_on){ toast('The last day comes before the first day.'); return; }
+    if((dayOf(v.ends_on) - dayOf(v.starts_on)) / DAY > 14){ toast('Events can run up to 2 weeks.'); return; }
+  }
   const btn = form.querySelector('[type=submit]'), label = btn.textContent; btn.disabled = true;
   try{
     let cover_path = crewDraft.remove ? null : crewDraft.cover_path;
@@ -1671,7 +1836,7 @@ async function makeCrew(form){
       closeSheet(); await loadCrews(); render();
     } else {
       const made = (await q(sb.from('crews').insert(row).select()))[0];
-      cur = made.id; closeSheet(); await loadCrews(); await loadCrew(); render(); toast('Your crew is ready. Invite someone.'); openInvite();
+      cur = made.id; closeSheet(); await loadCrews(); await loadCrew(); render(); toast(made.kind === 'event' ? 'Your event is ready. Put the QR up.' : 'Your crew is ready. Invite someone.'); openInvite();
     }
   }catch(e){ toast(errMsg(e)); btn.disabled = false; btn.textContent = label; }
 }
@@ -1681,6 +1846,7 @@ function openInvite(){
   const link = inviteLink(c), msg = `join ${c.name} on kumiqi ${link}`;
   let qr = '';
   try{ const g = window.qrcode(0, 'M'); g.addData(link); g.make(); qr = g.createSvgTag({cellSize:4, margin:2, scalable:true}); }catch(e){ qr = ''; }
+  if(isEvent(c)) return openEventQR(c, link, qr);
   openSheet(`<h2 id="sheet-title">Invite someone</h2>
     <div class="sheet-body-grid"><div class="invite-to">${crewChip(c)}<span class="muted small">${esc(kindLabel(c.kind))}</span></div><p class="lead">Anyone with this link can join.</p>
     <div class="link-box"><input id="inv-link" readonly value="${esc(link)}" aria-label="Invite link"><button class="btn small" data-act="copy" data-v="${esc(link)}">Copy</button></div>
@@ -1688,10 +1854,57 @@ function openInvite(){
     ${qr ? `<div class="field"><span class="lbl">In person, they can scan this</span><div class="qr-box">${qr}</div></div>` : ''}</div>`);
 }
 
+/* ====== Events: the host's side ====== */
+function openEventQR(c, link, qr){
+  openSheet(`<h2 id="sheet-title">${esc(c.name)}</h2><div class="sheet-body-grid"><p class="muted" style="margin:0">${esc(evRange(c))} · ${evStateText(c)}</p>
+    ${qr ? `<div class="qr-box ev-qr">${qr}</div>` : ''}
+    <p class="lead" style="margin:0">Put this up at the event. People scan it, sign in, and post to the wall.</p>
+    <div class="link-box"><input readonly value="${esc(link)}" aria-label="Event link"><button class="btn small" data-act="copy" data-v="${esc(link)}">Copy</button></div></div>`);
+}
+let removeArm = null;
+function openHostTools(){
+  const c = curCrew(); if(!isHost(c)) return;
+  const ships = posts.filter(p => p.kind === 'ship'), posters = new Set(posts.map(p => p.author));
+  openSheet(`<h2 id="sheet-title">Host tools</h2><div class="sheet-body-grid">
+    <div class="ev-nums"><div><b>${members.length}</b><span>joined</span></div><div><b>${posters.size}</b><span>posted</span></div><div><b>${ships.length}</b><span>stamps</span></div><div><b>${posts.length - ships.length}</b><span>snaps</span></div></div>
+    <div class="field"><span class="lbl">People</span><ul class="ev-people">${members.filter(id => id !== me.id).map(id => `<li>${avatar(id, 'xs')}<span>${esc(handleOf(id))}</span><button type="button" class="btn ghost small" data-act="host-remove" data-id="${id}">${removeArm === id ? 'Tap again to remove' : 'Remove'}</button></li>`).join('') || '<li class="muted small">Nobody yet. Put the QR up.</li>'}</ul>
+      <span class="muted small">Removing someone takes their posts off the wall, and they can't rejoin.</span></div>
+    <div class="row-btns"><button type="button" class="btn ghost small" data-act="host-recap">Copy recap</button><button type="button" class="btn ghost small" data-act="host-newqr">New QR</button></div>
+    <span class="muted small">New QR: the old one stops working. Use it if the QR got shared somewhere it shouldn't.</span></div>`);
+}
+async function hostRemove(id, btn){
+  const c = curCrew(); if(!isHost(c)) return;
+  if(removeArm !== id){ removeArm = id; openHostTools(); return; }
+  removeArm = null; btn.disabled = true;
+  try{ await q(sb.rpc('host_remove', {c:c.id, u:id})); await loadCrew(); render(); openHostTools(); toast(`${handleOf(id)} was removed.`); }
+  catch(e){ toast(errMsg(e)); btn.disabled = false; }
+}
+async function hostHide(id, btn){
+  const c = curCrew(); if(!isHost(c)) return;
+  btn.disabled = true;
+  try{ await q(sb.rpc('host_hide_post', {c:c.id, p:id})); posts = posts.filter(p => p.id !== id); closeSheet(); render(); toast('Taken off the wall.'); }
+  catch(e){ toast(errMsg(e)); btn.disabled = false; }
+}
+async function hostNewQR(btn){
+  const c = curCrew(); if(!isHost(c)) return;
+  btn.disabled = true;
+  try{ c.code = await q(sb.rpc('new_invite', {c:c.id})); toast('New QR made. The old one no longer works.'); openInvite(); }
+  catch(e){ toast(errMsg(e)); btn.disabled = false; }
+}
+async function copyText(t, ok){ try{ await navigator.clipboard.writeText(t); toast(ok); }catch(e){ toast('Copying is blocked in this browser.'); } }
+function hostRecap(){
+  const c = curCrew(); if(!c) return;
+  const ships = posts.filter(p => p.kind === 'ship'), posters = new Set(posts.map(p => p.author)).size;
+  const lines = [`${c.name} · ${evRange(c)}`, `${members.length} people joined, ${posters} posted: ${ships.length} stamps and ${posts.length - ships.length} snaps.`, '']
+    .concat(ships.map(p => `${p.title || 'Untitled'} by @${handleOf(p.author).replace(/^@/, '')}${p.link ? ' · ' + p.link : ''}`));
+  copyText(lines.join('\n'), 'Recap copied.');
+}
+
 /* ====== Snaps ====== */
 let snapDraft = null;
 function crewChecks(){
-  return `<fieldset class="field"><legend>Send to</legend><div class="checks">${crews.map(c => `<label class="check"><input type="checkbox" name="to" value="${c.id}"${c.id === cur ? ' checked' : ''}>${esc(c.name)}</label>`).join('')}</div></fieldset>`;
+  if(!crews.some(canPostTo)) return `<p class="muted small" style="margin:0">Your crews here have all ended. Make a crew to post.</p>`;
+  return `<fieldset class="field"><legend>Send to</legend><div class="checks">${crews.filter(canPostTo).map(c => `<label class="check"><input type="checkbox" name="to" value="${c.id}"${c.id === cur ? ' checked' : ''}>${esc(c.name)}</label>`).join('')}</div></fieldset>`;
 }
 function openSnap(){
   snapDraft = {file:null, src:'', place:null};
@@ -1736,6 +1949,7 @@ async function publish(row, to, answers){
 }
 
 /* ====== Figma: one folder link, then new versions show up in your Tray on their own ====== */
+const FIGMA_ON = false;   // Figma stays hidden until Figma approves the app
 const FIGMA_SCOPES = 'current_user:read file_metadata:read file_versions:read folder_metadata:read webhooks:read webhooks:write';
 async function figmaFn(route, body){
   const {data} = await sb.auth.getSession(); const token = data && data.session && data.session.access_token;
@@ -1745,6 +1959,7 @@ async function figmaFn(route, body){
   return j;
 }
 async function loadFigma(){
+  if(!FIGMA_ON){ figLinked = false; figTray = []; figFolder = null; return; }
   try{
     const u = (await sb.auth.getUser()).data.user; figLinked = !!(u && (u.identities || []).some(i => i.provider === 'figma'));
     figFolder = figLinked ? ((await q(sb.from('figma_folders').select('folder_id, folder_name').eq('user_id', me.id)))[0] || null) : null;
@@ -1772,6 +1987,7 @@ async function unwatchFolder(btn){
   try{ await figmaFn('unwatch'); figFolder = null; openMe(); toast('Stopped watching.'); }catch(e){ toast(errMsg(e)); btn.disabled = false; }
 }
 function figmaMeHTML(){
+  if(!FIGMA_ON) return '';
   if(!figLinked) return `<div class="field"><span class="lbl">Figma</span><span class="muted small">Your new Figma versions show up ready to stamp.</span><button type="button" class="btn ghost small" data-act="fig-link" style="justify-self:start">Connect Figma</button></div>`;
   if(figFolder) return `<div class="field"><span class="lbl">Figma</span><span class="small">Watching <b>${esc(figFolder.folder_name || 'your folder')}</b>. New versions you save land in your Tray.</span><button type="button" class="btn ghost small" data-act="fig-unwatch" style="justify-self:start">Stop watching</button></div>`;
   return `<div class="field"><label class="lbl" for="fg-link">Figma folder to watch</label><span class="muted small">Open the folder in Figma, copy the link from the address bar, paste it here. Once.</span><div class="repo-row"><input id="fg-link" placeholder="figma.com/files/…/project/…" autocapitalize="off" autocomplete="off" spellcheck="false"><button type="button" class="btn small" data-act="fig-watch">Watch</button></div></div>`;
@@ -1855,7 +2071,8 @@ function openStamp(prefSha){
   onClose = () => { if(stampDraft && stampDraft.src) URL.revokeObjectURL(stampDraft.src); stampDraft = null; };
   const repo = store.get('kq-repo') || '';
   openSheet(`<h2 id="sheet-title">Make a stamp</h2><form class="sheet-body-grid" data-form="stamp">
-    <div class="seg" role="group" aria-label="Where it's from"><button type="button" data-act="stamp-mode" data-v="github" aria-pressed="true">From GitHub</button>${figLinked ? '<button type="button" data-act="stamp-mode" data-v="figma" aria-pressed="false">From Figma</button>' : ''}<button type="button" data-act="stamp-mode" data-v="photo" aria-pressed="false">Photo or screenshot</button></div>
+    <div class="seg" role="group" aria-label="Where it's from"><button type="button" data-act="stamp-mode" data-v="github" aria-pressed="true">From GitHub</button>${figLinked ? '<button type="button" data-act="stamp-mode" data-v="figma" aria-pressed="false">From Figma</button>' : ''}<button type="button" data-act="stamp-mode" data-v="link" aria-pressed="false">From a link</button><button type="button" data-act="stamp-mode" data-v="photo" aria-pressed="false">Photo or screenshot</button></div>
+    <div id="st-link" class="sheet-body-grid" hidden><div class="field"><label for="st-url">Link</label><div class="repo-row"><input id="st-url" type="text" inputmode="url" placeholder="devpost.com/software/…" autocapitalize="off" autocomplete="off" spellcheck="false"><button type="button" class="btn small" data-act="load-link">Get it</button></div><p class="muted small" id="st-link-note" style="margin:0">Devpost, Lovable, YouTube, Medium, or any page.</p></div></div>
     <div id="st-gh" class="sheet-body-grid">
       ${fresh.length ? `<div class="field"><span class="lbl">Your recent work</span><ul class="commit-list" id="st-commits">${commitListHTML(fresh.slice(0, 8))}</ul></div>` : '<ul class="commit-list" id="st-commits"></ul>'}
       <details class="other-repo"${fresh.length ? '' : ' open'}><summary>${fresh.length ? 'Another project' : 'Pick a project'}</summary>
@@ -1873,7 +2090,8 @@ function openStamp(prefSha){
 }
 function stampDraftPost(){
   return {kind:'ship', title:($('#st-title').value || '').trim() || 'Untitled', stat:($('#st-stat').value || '').trim() || null, unit:($('#st-unit').value || '').trim() || null,
-    source:stampDraft.mode === 'github' ? 'github' : stampDraft.mode === 'figma' ? 'figma' : 'screenshot', mark:stampDraft.mode === 'github' && stampDraft.pick ? stampDraft.pick.mark : null,
+    source:stampDraft.mode === 'github' ? 'github' : stampDraft.mode === 'figma' ? 'figma' : stampDraft.mode === 'link' ? ((stampDraft.link && stampDraft.link.kind) || 'link') : 'screenshot',
+    link:stampDraft.mode === 'link' && stampDraft.link ? stampDraft.link.url : null, mark:stampDraft.mode === 'github' && stampDraft.pick ? stampDraft.pick.mark : null,
     clip:stampDraft.mode === 'github' && stampDraft.pick ? stampDraft.pick.clip : null,
     created_at:new Date().toISOString(), author:me.id, _crew:cur};
 }
@@ -1882,6 +2100,7 @@ function stampPreview(){
   const p = stampDraftPost();
   if(stampDraft.mode === 'photo' && stampDraft.src){ p.image_path = '__draft'; urls.__draft = {url:stampDraft.src, exp:Infinity}; }
   if(stampDraft.mode === 'figma' && stampDraft.fig && stampDraft.fig.thumb_path) p.image_path = stampDraft.fig.thumb_path;
+  if(stampDraft.mode === 'link' && stampDraft.link && stampDraft.link.image_path) p.image_path = stampDraft.link.image_path;
   el.innerHTML = stampHTML(p, 'md');
 }
 async function gh(path){
@@ -1920,11 +2139,36 @@ async function pickCommit(sha){
     $$('#st-commits button').forEach(b => { if(b.dataset.v === sha) b.querySelector('.cm-t').textContent = sessionTitle(c); });
   }catch(e){ toast(errMsg(e)); }
 }
+/* From a link: the server reads the page's title, description and picture. */
+async function loadLink(btn){
+  const raw = ($('#st-url').value || '').trim(), note = $('#st-link-note');
+  if(!raw){ $('#st-url').focus(); return; }
+  btn.disabled = true; btn.textContent = 'Getting…'; note.textContent = '';
+  try{
+    const {data} = await sb.auth.getSession(); const token = data && data.session && data.session.access_token;
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/preview`, {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + token, apikey:SUPABASE_KEY}, body:JSON.stringify({url:raw})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error(j.error || 'That page didn\'t load. Check the link.');
+    if(!stampDraft) return;
+    stampDraft.link = j;
+    if(j.image_path) await signUrls([j.image_path]);
+    $('#st-title').value = (j.title || '').slice(0, 80);
+    if(j.description && !$('#st-cap').value) $('#st-cap').value = shortCap(j.description);
+    const sb2 = {devpost:['Devpost', 'project'], lovable:['Live', 'app'], vercel:['Live', 'site'], youtube:['Video', ''], medium:['Story', ''], notion:['Page', '']}[j.kind];
+    if(sb2 && !$('#st-stat').value){ $('#st-stat').value = sb2[0]; $('#st-unit').value = sb2[1]; }
+    note.textContent = `From ${j.site || 'that page'}. Change anything below.`;
+    stampPreview();
+  }catch(e){ note.textContent = errMsg(e); }
+  finally{ btn.disabled = false; btn.textContent = 'Get it'; }
+}
+function shortCap(t){ t = String(t || '').replace(/\s+/g, ' ').trim(); const one = (t.match(/^.+?[.!?](\s|$)/) || [t])[0].trim(); return one.length <= 160 ? one : one.slice(0, 160).replace(/\s+\S*$/, '') + '…'; }
+
 async function postStamp(form){
   const to = $$('input[name="to"]:checked', form).map(i => i.value), title = ($('#st-title').value || '').trim();
   if(!title){ toast('Give it a title.'); $('#st-title').focus(); return; }
   if(stampDraft.mode === 'photo' && !stampDraft.file){ toast('Add a screenshot or photo, or switch to GitHub.'); return; }
   if(stampDraft.mode === 'figma' && !stampDraft.fig){ toast('Pick a Figma version.'); return; }
+  if(stampDraft.mode === 'link' && !stampDraft.link){ toast('Paste a link and tap Get it.'); return; }
   if(!to.length){ toast('Pick at least one crew.'); return; }
   const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Printing…';
   try{
@@ -1935,6 +2179,7 @@ async function postStamp(form){
       row.image_path = `${me.id}/${crypto.randomUUID()}.jpg`;
       await q(sb.storage.from('snaps').upload(row.image_path, blob, {contentType:'image/jpeg', upsert:false}));
     }
+    if(stampDraft.mode === 'link' && stampDraft.link){ row.image_path = stampDraft.link.image_path || null; row.link = stampDraft.link.url; myLinks.add(row.link); }
     const fig = stampDraft.mode === 'figma' ? stampDraft.fig : null;
     if(fig){ row.image_path = fig.thumb_path || null; row.clip = {type:'figma', file_key:fig.file_key, version_id:fig.version_id}; }
     await publish(row, to, $$('input[name="answers"]:checked', form).map(i => i.value));
@@ -1952,6 +2197,7 @@ function openPost(id){
     <div class="sheet-body-grid"><div class="detail-piece">${pieceHTML(p, p.kind === 'ship' ? 'lg' : undefined)}</div>
     <div class="detail-by">${avatar(p.author)}<span><b>${esc(nameOf(p.author))}</b> · ${esc(handleOf(p.author))} · ${rel(p.created_at)}</span></div>
     ${p.kind === 'ship' && p.body ? `<p class="detail-cap">${esc(p.body)}</p>` : ''}
+    ${p.link && /^https:\/\//.test(p.link) ? `<a class="btn small" style="justify-self:start" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Open ${esc(srcShort(p) === 'Link' ? 'link' : srcShort(p))}</a>` : ''}
     ${p.kind === 'snap' && p.body && p.image_path ? `<p class="detail-cap">${esc(p.body)}</p>` : ''}
     <div class="reacts-row">${REACTS.map(([k, label]) => { const n = rs.filter(r => r.kind === k).length, on = rs.some(r => r.kind === k && r.user_id === me.id);
       return `<button class="react" data-act="react" data-id="${p.id}" data-v="${k}" aria-pressed="${on}">${label}${n ? ` <span>${n}</span>` : ''}</button>`; }).join('')}</div>
@@ -1960,7 +2206,8 @@ function openPost(id){
       : `${(ls => ls.length ? `<ul class="lt-list">${ls.map(l => letterHTML(l, false)).join('')}</ul>` : '')(letters.filter(l => l.post_id === p.id && l.from_user === me.id))}
         <form class="letter-form" data-form="letter" data-post="${p.id}"><label class="lbl" for="lt-body">Write to ${esc(handleOf(p.author))}</label><textarea id="lt-body" rows="2" maxlength="1000"></textarea>
         <div class="lt-row"><label class="check"><input type="checkbox" name="req">Ask for a change</label><button class="btn small" type="submit">Send</button></div><p class="muted small" style="margin:0">Private. Only ${esc(handleOf(p.author))} sees it.</p></form>`}
-    ${mine ? `<button class="btn ghost small danger" data-act="delete" data-id="${p.id}" style="justify-self:start">Delete</button>` : ''}</div>`);
+    ${!mine && isHost(curCrew()) ? `<button class="btn ghost small" data-act="host-hide" data-id="${p.id}" style="justify-self:start">Take it off the event wall</button>` : ''}
+    ${mine ? `<button class="btn ghost small danger" data-act="delete" data-id="${p.id}" style="justify-self:start">Delete</button>` : `<div class="row-btns safety-row"><button class="btn ghost small" data-act="report" data-id="${p.id}">Report</button><button class="btn ghost small" data-act="block" data-id="${p.author}">Block ${esc(handleOf(p.author))}</button></div>`}</div>`);
   if(mine) markRead(letters.filter(l => l.post_id === p.id && l.to_user === me.id && !l.read_at).map(l => l.id));
 }
 async function toggleReact(id, kind, btn){
@@ -1995,9 +2242,31 @@ function openMe(){
     <button class="btn" type="submit" style="justify-self:start">Save</button>
     <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:4px 0">
     ${figmaMeHTML()}
+    ${feedsMeHTML()}
     <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:4px 0">
     ${c ? `<div class="invite-to"><span class="muted small">Current crew</span>${crewChip(c)}</div><button type="button" class="btn ghost small" data-act="leave" style="justify-self:start">Leave this crew</button>` : ''}
-    <button type="button" class="btn ghost small" data-act="signout" style="justify-self:start">Sign out</button></form>`);
+    <button type="button" class="btn ghost small" data-act="new-event" style="justify-self:start">Host an event</button>
+    <button type="button" class="btn ghost small" data-act="signout" style="justify-self:start">Sign out</button>
+    ${myBlocked.length ? `<button type="button" class="btn ghost small" data-act="blocked-list" style="justify-self:start">Blocked · ${myBlocked.length}</button>` : ''}
+    <div class="row-links"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms</a><span>kumiqiteam@gmail.com</span></div>
+    <button type="button" class="btn ghost small danger" data-act="delete-acct" style="justify-self:start">Delete account</button></form>`);
+}
+function openDeleteAcct(){
+  openSheet(`<h2 id="sheet-title">Delete your account?</h2><div class="sheet-body-grid">
+    <p style="margin:0">Your stamps, snaps, letters and photos are deleted for good. Crews you made keep going with the people in them.</p>
+    <div class="row-btns"><button class="btn danger-fill" data-act="delete-acct-go">Delete my account</button><button class="btn ghost" data-act="close">Cancel</button></div></div>`);
+}
+async function deleteAcct(btn){
+  btn.disabled = true; btn.textContent = 'Deleting…';
+  try{
+    const {data} = await sb.auth.getSession(); const token = data && data.session && data.session.access_token;
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/account`, {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + token, apikey:SUPABASE_KEY}, body:JSON.stringify({confirm:'delete'})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error(j.error || 'Deleting didn\'t finish. Try again.');
+    closeSheet(); try{ await sb.auth.signOut(); }catch(e){}
+    try{ Object.keys(localStorage).filter(k => /^kq-|^sb-/.test(k)).forEach(k => localStorage.removeItem(k)); }catch(e){}
+    profile = null; people = {}; crews = []; cur = null; render(); toast('Your account is deleted.');
+  }catch(e){ toast(errMsg(e)); btn.disabled = false; btn.textContent = 'Delete my account'; }
 }
 async function saveMe(){
   const handle = ($('#me-handle').value || '').trim().toLowerCase(), name = ($('#me-name').value || '').trim();
@@ -2024,6 +2293,13 @@ document.addEventListener('click', async e => {
     case 'close': closeSheet(); break;
     case 'retry': location.reload(); break;
     case 'signin': el.disabled = true; try{ await q(sb.auth.signInWithOAuth({provider:'github', options:{redirectTo:APP_URL}})); }catch(err){ toast(errMsg(err)); el.disabled = false; } break;
+    case 'delete-acct': openDeleteAcct(); break;
+    case 'report': openReport(id); break;
+    case 'block': openBlock(id); break;
+    case 'block-go': doBlock(id, el); break;
+    case 'blocked-list': openBlocked(); break;
+    case 'unblock': doUnblock(id); break;
+    case 'delete-acct-go': deleteAcct(el); break;
     case 'signout': closeSheet(); await sb.auth.signOut(); profile = null; people = {}; crews = []; cur = null; break;
     case 'crew': cur = id; store.set('kq-crew', id); render(); try{ await loadCrew(); render(); }catch(err){ toast(errMsg(err)); } break;
     case 'new-crew': openNewCrew(); break;
@@ -2031,8 +2307,14 @@ document.addEventListener('click', async e => {
     case 'pick-pattern': { const f = el.closest('form'); $$('[data-act=pick-pattern]', f).forEach(b => b.setAttribute('aria-pressed', String(b === el))); f.querySelector('[name=pattern]').value = v; crewPreview(); break; }
     case 'remove-cover': if(crewDraft){ if(crewDraft.src) URL.revokeObjectURL(crewDraft.src); crewDraft.file = null; crewDraft.src = ''; crewDraft.remove = true; el.hidden = true; $('#cr-cover-l').textContent = 'Add a photo'; crewPreview(); } break;
     case 'edit-crew': openEditCrew(); break;
-    case 'pick-kind': { const f = el.closest('form'); $$('[data-act=pick-kind]', f).forEach(b => b.setAttribute('aria-pressed', String(b === el))); f.querySelector('[name=kind]').value = v; crewPreview(); break; }
+    case 'pick-kind': { const f = el.closest('form'); $$('[data-act=pick-kind]', f).forEach(b => b.setAttribute('aria-pressed', String(b === el))); f.querySelector('[name=kind]').value = v; const dt = $('#cr-dates', f); if(dt) dt.hidden = v !== 'event'; crewPreview(); break; }
     case 'invite': openInvite(); break;
+    case 'new-event': openNewEvent(); break;
+    case 'host-tools': removeArm = null; openHostTools(); break;
+    case 'host-remove': hostRemove(id, el); break;
+    case 'host-hide': hostHide(id, el); break;
+    case 'host-newqr': hostNewQR(el); break;
+    case 'host-recap': hostRecap(); break;
     case 'view': view = v; store.set('kq-view', v); closeSheet(); render(); scrollTo(0, 0); break;
     case 'mailday': openMailDay(); break;
     case 'letters': openLetters(); break;
@@ -2043,10 +2325,14 @@ document.addEventListener('click', async e => {
     case 'snap-place': if(!snapDraft) break; $$('#sn-place button').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
       snapDraft.place = v === 'auto' ? await analyzePlace(snapDraft.src) : {pos:v, ink:(snapDraft.place && snapDraft.place.ink) || 'light'}; snapPreview(); break;
     case 'stamp-mode': if(!stampDraft) break; stampDraft.mode = v; $$('[data-act=stamp-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
-      $('#st-gh').hidden = v !== 'github'; $('#st-photo').hidden = v !== 'photo'; { const fb = $('#st-figbox'); if(fb) fb.hidden = v !== 'figma'; } if(v !== 'figma') stampDraft.fig = null; if(v === 'photo'){ stampDraft.pick = null; } stampPreview(); break;
+      $('#st-gh').hidden = v !== 'github'; $('#st-photo').hidden = v !== 'photo'; $('#st-link').hidden = v !== 'link'; if(v === 'link') setTimeout(() => $('#st-url').focus(), 30); { const fb = $('#st-figbox'); if(fb) fb.hidden = v !== 'figma'; } if(v !== 'figma') stampDraft.fig = null; if(v === 'photo'){ stampDraft.pick = null; } stampPreview(); break;
     case 'load-commits': loadCommits(); break;
+    case 'load-link': loadLink(el); break;
     case 'pick-commit': pickCommit(v); break;
     case 'tray-pick': openStamp(v); break;
+    case 'tray-feed': useFeedItem(v); break;
+    case 'feed-add': addFeed(el); break;
+    case 'feed-remove': removeFeed(id); break;
     case 'tray-fig': openStamp(); { const b = $('[data-act=stamp-mode][data-v=figma]'); if(b){ b.click(); pickFig(v); } } break;
     case 'stamp-photo': openStamp(); { const b = $('[data-act=stamp-mode][data-v=photo]'); if(b) b.click(); } break;
     case 'open': openPost(id); break;
@@ -2061,6 +2347,7 @@ document.addEventListener('click', async e => {
   }
 });
 document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.id === 'feed-url'){ e.preventDefault(); const b = $('[data-act=feed-add]'); if(b) b.click(); return; }
   if(e.key === 'Escape') closeSheet();
   if((e.key === 'Enter' || e.key === ' ') && e.target.matches('.hit')){ e.preventDefault(); e.target.click(); }
   if(e.key === 'Enter' && e.target.id === 'st-repo'){ e.preventDefault(); loadCommits(); }
@@ -2069,7 +2356,7 @@ document.addEventListener('keydown', e => {
 $('#scrim').addEventListener('click', e => { if(e.target === $('#scrim')) closeSheet(); });
 document.addEventListener('submit', e => {
   const f = e.target.closest('form[data-form]'); if(!f) return; e.preventDefault();
-  ({crew:makeCrew, snap:postSnap, stamp:postStamp, me:saveMe, letter:sendLetter})[f.dataset.form](f);
+  ({crew:makeCrew, snap:postSnap, stamp:postStamp, me:saveMe, letter:sendLetter, report:sendReport})[f.dataset.form](f);
 });
 document.addEventListener('input', e => {
   if(e.target.id === 'sn-text'){ const n = e.target.value.length, ct = $('#sn-count'); ct.textContent = `${n}/${SNAP_MAX}`; ct.classList.toggle('is-near', n >= SNAP_MAX - 10); snapPreview(); }
